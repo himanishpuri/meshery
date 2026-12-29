@@ -60,7 +60,16 @@ _authed_get() {
 # contexts endpoint is scoped by mesheryInstanceId (see
 # RemoteProvider.GetK8sContexts), so it answers the question actually being
 # asked: which kubernetes connection is *this* server's.
+#
+# The contexts endpoint has no status filter, so its entries are intersected
+# with the connected kubernetes connections, the same way mesheryctl resolves
+# --contexts: a context whose connection is not connected is never targeted.
 _this_servers_connection_id() {
+    local connected
+    connected=$(_authed_get "/api/integrations/connections?kind=kubernetes&status=connected&pagesize=all" \
+        | jq -c '[.connections[]? | .id // empty]' 2>/dev/null)
+    [ -n "$connected" ] || connected='[]'
     _authed_get "/api/system/kubernetes/contexts?pagesize=25" \
-        | jq -r '[.contexts[]? | .connectionId // empty] | first // empty' 2>/dev/null
+        | jq -r --argjson connected "$connected" \
+            '[.contexts[]? | .connectionId // empty | select(. as $id | $connected | index($id))] | first // empty' 2>/dev/null
 }

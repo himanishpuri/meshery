@@ -65,6 +65,12 @@ func withStdin(t *testing.T, input string, fn func()) string {
 	require.NoError(t, err)
 	originalStdout := os.Stdout
 	os.Stdout = stdoutW
+	// Restore stdout and close the pipe even if fn fails the test or panics.
+	defer func() {
+		os.Stdout = originalStdout
+		_ = stdoutW.Close()
+		_ = stdoutR.Close()
+	}()
 
 	fn()
 
