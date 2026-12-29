@@ -40,7 +40,7 @@ func TestApplyDeploysTheExactNameDesignFromThePageTwo(t *testing.T) {
 	httpmock.RegisterResponder("GET", base+"/api/pattern?page=1&populate=pattern_file&search=nginx", httpmock.NewStringResponder(http.StatusOK, read("design.search.page1.response.golden")))
 
 	requests := &designRequests{}
-	httpmock.RegisterResponder("POST", base+"/api/pattern/deploy?"+clustersQuery, func(req *http.Request) (*http.Response, error) {
+	httpmock.RegisterResponder("POST", base+"/api/pattern/deploy?"+clustersQuery+"&verify=true", func(req *http.Request) (*http.Response, error) {
 		payload, err := io.ReadAll(req.Body)
 		if err != nil {
 			return nil, err

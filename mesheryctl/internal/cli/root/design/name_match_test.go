@@ -24,7 +24,7 @@ func TestDesignByNameRejectsSubstringMatch(t *testing.T) {
 
 	urls := append(clustersURLs(testContext.BaseURL),
 		utils.MockURL{Method: "GET", URL: testContext.BaseURL + "/api/pattern?populate=pattern_file&search=nginx", Response: "deploy.substringMatch.response.golden", ResponseCode: 200},
-		utils.MockURL{Method: "POST", URL: testContext.BaseURL + "/api/pattern/deploy?" + clustersQuery, Response: "deploy.designdeploy.response.golden", ResponseCode: 200},
+		utils.MockURL{Method: "POST", URL: testContext.BaseURL + "/api/pattern/deploy?" + clustersQuery + "&verify=true", Response: "deploy.designdeploy.response.golden", ResponseCode: 200},
 	)
 	tests := []utils.MesheryMultiURLCommamdTest{
 		{
@@ -68,7 +68,7 @@ func TestDesignByNameFindsExactMatchOnSecondPage(t *testing.T) {
 		utils.MockURL{Method: "GET", URL: testContext.BaseURL + "/api/pattern?page=1&populate=pattern_file&search=nginx", Response: "design.search.page1.response.golden", ResponseCode: 200},
 	)
 	withDeploy := func(response string) []utils.MockURL {
-		return append(slices.Clone(searchURLs), utils.MockURL{Method: "POST", URL: testContext.BaseURL + "/api/pattern/deploy?" + clustersQuery, Response: response, ResponseCode: 200})
+		return append(slices.Clone(searchURLs), utils.MockURL{Method: "POST", URL: testContext.BaseURL + "/api/pattern/deploy?" + clustersQuery + "&verify=true", Response: response, ResponseCode: 200})
 	}
 	tests := []utils.MesheryMultiURLCommamdTest{
 		{

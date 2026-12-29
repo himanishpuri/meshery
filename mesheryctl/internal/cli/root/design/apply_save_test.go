@@ -67,7 +67,7 @@ func mockDesignServer(t *testing.T, baseURL string, content []byte) *designReque
 
 	httpmock.RegisterResponder("POST", baseURL+"/api/pattern", record("save", http.StatusOK, `[{"name":""}]`))
 	httpmock.RegisterResponder("POST", baseURL+"/api/pattern/import", record("import", http.StatusOK, `[{"name":"saved"}]`))
-	httpmock.RegisterResponder("POST", baseURL+"/api/pattern/deploy?"+clustersQuery, record("deploy", http.StatusOK, `{}`))
+	httpmock.RegisterResponder("POST", baseURL+"/api/pattern/deploy?"+clustersQuery+"&verify=true", record("deploy", http.StatusOK, `{}`))
 	httpmock.RegisterResponder("DELETE", baseURL+"/api/pattern/deploy?"+clustersQuery, record("undeploy", http.StatusOK, `{}`))
 	httpmock.RegisterResponder("GET", baseURL+"/"+clustersConnectionsPath, record("clusters", http.StatusOK,
 		utils.NewGoldenFile(t, "removal.connections.response.golden", "fixtures").Load()))

@@ -53,7 +53,7 @@ func TestDeployTargetsOneCluster(t *testing.T) {
 	mockClusters(t, testContext.BaseURL)
 
 	deployed := 0
-	httpmock.RegisterResponder(http.MethodPost, testContext.BaseURL+"/api/pattern/deploy?contexts=west-context-id",
+	httpmock.RegisterResponder(http.MethodPost, testContext.BaseURL+"/api/pattern/deploy?contexts=west-context-id&verify=true",
 		func(req *http.Request) (*http.Response, error) {
 			deployed++
 			_, _ = io.Copy(io.Discard, req.Body)

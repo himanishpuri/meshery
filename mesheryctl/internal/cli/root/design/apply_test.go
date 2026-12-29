@@ -41,7 +41,7 @@ func TestApplyCmd(t *testing.T) {
 				},
 				utils.MockURL{
 					Method:       "POST",
-					URL:          testContext.BaseURL + "/api/pattern/deploy?" + clustersQuery,
+					URL:          testContext.BaseURL + "/api/pattern/deploy?" + clustersQuery + "&verify=true",
 					Response:     "apply.designDeploy.response.golden",
 					ResponseCode: 200,
 				},
@@ -56,7 +56,7 @@ func TestApplyCmd(t *testing.T) {
 			URLs: append(clustersURLs(testContext.BaseURL),
 				utils.MockURL{
 					Method:       "POST",
-					URL:          testContext.BaseURL + "/api/pattern/deploy?" + clustersQuery,
+					URL:          testContext.BaseURL + "/api/pattern/deploy?" + clustersQuery + "&verify=true",
 					Response:     "apply.designDeploy.response.golden",
 					ResponseCode: 200,
 				},
@@ -155,7 +155,7 @@ func TestApplyCmd(t *testing.T) {
 				},
 				utils.MockURL{
 					Method:       "POST",
-					URL:          testContext.BaseURL + "/api/pattern/deploy?" + clustersQuery,
+					URL:          testContext.BaseURL + "/api/pattern/deploy?" + clustersQuery + "&verify=true",
 					Response:     "apply.designDeploy.response.golden",
 					ResponseCode: 200,
 				},
@@ -176,7 +176,7 @@ func TestApplyCmd(t *testing.T) {
 				},
 				utils.MockURL{
 					Method:       "POST",
-					URL:          testContext.BaseURL + "/api/pattern/deploy?" + clustersQuery,
+					URL:          testContext.BaseURL + "/api/pattern/deploy?" + clustersQuery + "&verify=true",
 					Response:     "apply.designDeploy.response.golden",
 					ResponseCode: 200,
 				},
@@ -237,6 +237,34 @@ func TestApplyCmd(t *testing.T) {
 			IsOutputGolden: false,
 			ExpectedError:  ErrDesignNotFound("missing-design"),
 		},
+		{
+			Name:             "given valid file when design apply uses --skip-validation then design is applied",
+			Args:             []string{"apply", "-f", filepath.Join(fixturesDir, "sampleDesign.golden"), "--skip-validation", "--contexts", "all"},
+			ExpectedResponse: "apply.output.golden",
+			URLs: append(clustersURLs(testContext.BaseURL),
+				utils.MockURL{
+					Method:       "POST",
+					URL:          testContext.BaseURL + "/api/pattern/import",
+					Response:     "apply.designSave.response.golden",
+					ResponseCode: 200,
+				},
+				utils.MockURL{
+					Method:       "POST",
+					URL:          testContext.BaseURL + "/api/pattern/deploy?" + clustersQuery,
+					Response:     "apply.designDeploy.response.golden",
+					ResponseCode: 200,
+				},
+				// Override the responder from the default cases to catch an unexpected query.
+				utils.MockURL{
+					Method:       "POST",
+					URL:          testContext.BaseURL + "/api/pattern/deploy?" + clustersQuery + "&verify=true",
+					Response:     "apply.designDeploy.response.golden",
+					ResponseCode: 400,
+				},
+			),
+			Token:       filepath.Join(fixturesDir, "token.golden"),
+			ExpectError: false,
+		},
 	}
 
 	// Run tests
@@ -269,19 +297,19 @@ func TestApplyCmdDeploymentError(t *testing.T) {
 	fixturesDir := "fixtures"
 	tests := []utils.MesheryMultiURLCommamdTest{
 		{
-			Name: "given a deployment returns HTTP 500 when design apply then a status error is returned",
+			Name: "given a deployment returns HTTP 500 when design apply then a validation error is returned",
 			Args: []string{"apply", "-f", filepath.Join(fixturesDir, "sampleDesign.golden"), "--skip-save", "--contexts", "all"},
 			URLs: append(clustersURLs(testContext.BaseURL),
 				utils.MockURL{
 					Method:       http.MethodPost,
-					URL:          testContext.BaseURL + "/api/pattern/deploy?" + clustersQuery,
+					URL:          testContext.BaseURL + "/api/pattern/deploy?" + clustersQuery + "&verify=true",
 					Response:     "apply.designDeploy.error.golden",
 					ResponseCode: http.StatusInternalServerError,
 				},
 			),
 			Token:         filepath.Join(fixturesDir, "token.golden"),
 			ExpectError:   true,
-			ExpectedError: utils.ErrMesheryServerInternalError(errors.New("deployment failed\n")),
+			ExpectedError: ErrDesignValidationFailed(utils.ErrMesheryServerInternalError(errors.New("deployment failed\n"))),
 		},
 	}
 

@@ -70,6 +70,7 @@ mesheryctl design deploy -f [filepath] --contexts all
   -f, --file string       Path to design file
   -h, --help              help for deploy
       --skip-save         Skip saving a design
+      --skip-validation   Skip server-side validation of the design before deploying
 
 </div>
 </pre>

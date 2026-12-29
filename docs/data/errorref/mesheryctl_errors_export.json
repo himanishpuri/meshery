@@ -1359,8 +1359,8 @@
         "severity": "Alert",
         "long_description": "",
         "short_description": "Failed to parse design file",
-        "probable_cause": "The design file format is invalid or corrupted\nThe YAML/JSON syntax may be incorrect",
-        "suggested_remediation": "Ensure the design file is a valid Meshery design format\nCheck for YAML/JSON syntax errors\nValidate the design file structure"
+        "probable_cause": "The design file format is invalid or corrupted\n The YAML/JSON syntax may be incorrect",
+        "suggested_remediation": "Ensure the design file is a valid Meshery design format\n Check for YAML/JSON syntax errors\n Validate the design file structure"
       },
       "1164": {
         "name": "ErrDeleteDesignCode",
@@ -1368,8 +1368,8 @@
         "severity": "Alert",
         "long_description": "",
         "short_description": "Unable to delete design",
-        "probable_cause": "Design may not exist\nNetwork connection issue\nMeshery server unreachable",
-        "suggested_remediation": "Verify the design exists using 'mesheryctl design list'\nCheck your network connection and Meshery server status"
+        "probable_cause": "Design may not exist\n Network connection issue\n Meshery server unreachable",
+        "suggested_remediation": "Verify the design exists using 'mesheryctl design list'\n Check your network connection and Meshery server status"
       },
       "1165": {
         "name": "ErrGetKubernetesContextsCode",
@@ -1612,7 +1612,7 @@
         "long_description": "",
         "short_description": "Invalid API response",
         "probable_cause": "The API response is missing expected fields or has an unexpected format",
-        "suggested_remediation": "Ensure the Meshery server is running a compatible version\nCheck for any issues with the Meshery server that may cause it to return malformed responses"
+        "suggested_remediation": "Ensure the Meshery server is running a compatible version\n Check for any issues with the Meshery server that may cause it to return malformed responses"
       },
       "1200": {
         "name": "ErrDeleteModelCode",
@@ -2034,8 +2034,8 @@
         "severity": "Alert",
         "long_description": "",
         "short_description": "Failed to evaluate design",
-        "probable_cause": "The Meshery server returned an error while evaluating the design\nThe design file may be invalid or the server may be experiencing issues",
-        "suggested_remediation": "Ensure the design file is valid\nCheck that the Meshery server is running and accessible\nVerify that the server has the required policies loaded"
+        "probable_cause": "The Meshery server returned an error while evaluating the design\n The design file may be invalid or the server may be experiencing issues",
+        "suggested_remediation": "Ensure the design file is valid\n Check that the Meshery server is running and accessible\n Verify that the server has the required policies loaded"
       },
       "1249": {
         "name": "ErrPurgeInvalidRetainCode",
@@ -2496,6 +2496,15 @@
         "probable_cause": "Meshery Server refused the request, and its message shown above says why\n The environment or connection may not exist or may not be visible to you",
         "suggested_remediation": "Check the IDs with `mesheryctl environment list --orgId [orgId]` and `mesheryctl connection list`"
       },
+      "1300": {
+        "name": "ErrWorkspaceEnvironmentCode",
+        "code": "1300",
+        "severity": "Alert",
+        "long_description": "Meshery Server refused to list, add or remove an environment of a workspace",
+        "short_description": "Failed to list or change the environments of a workspace",
+        "probable_cause": "The workspace or environment does not exist or is not visible to you\n Meshery Server refused the request; its message is shown above",
+        "suggested_remediation": "Check the IDs with `mesheryctl workspace list --orgId [orgId]` and `mesheryctl environment list --orgId [orgId]`\n Act on the server's message and try again"
+      },
       "1301": {
         "name": "ErrUpdateEnvironmentCode",
         "code": "1301",
@@ -2505,27 +2514,45 @@
         "probable_cause": "Meshery Server refused or failed the update; its message is shown above\n The environment does not exist or is not visible to you",
         "suggested_remediation": "Act on the server's message and try again\n If the environment is missing, check its ID with `mesheryctl environment list --orgId [orgId]`"
       },
+      "1302": {
+        "name": "ErrDesignValidationFailedCode",
+        "code": "1302",
+        "severity": "Alert",
+        "long_description": "",
+        "short_description": "Meshery Server could not deploy the design",
+        "probable_cause": "Meshery Server rejected the design during validation, or hit an internal error while deploying it",
+        "suggested_remediation": "Fix the reported component configuration, or rerun with --skip-validation to deploy without server-side validation\nCheck `mesheryctl system logs` if the design configuration is valid, since the server may have failed while deploying it"
+      },
       "1303": {
-        "name": "ErrConfirmClusterRemovalCode",
+        "name": "ErrLoginEndpointCode",
         "code": "1303",
+        "severity": "Alert",
+        "long_description": "",
+        "short_description": "Unable to reach Meshery Server",
+        "probable_cause": "Meshery Server is not running, the endpoint in the selected context is incorrect, or the TLS connection to it failed",
+        "suggested_remediation": "If the server is stopped, run `mesheryctl system start`. Verify the endpoint in the selected context and run `mesheryctl system check`"
+      },
+      "1304": {
+        "name": "ErrConfirmClusterRemovalCode",
+        "code": "1304",
         "severity": "Alert",
         "long_description": "",
         "short_description": "Unable to read cluster removal confirmation. Pass --yes for non-interactive use",
         "probable_cause": "Interactive confirmation could not be read",
         "suggested_remediation": "Pass --yes for non-interactive use"
       },
-      "1304": {
+      "1305": {
         "name": "ErrNoConnectedClustersCode",
-        "code": "1304",
+        "code": "1305",
         "severity": "Alert",
         "long_description": "The command acts on the Kubernetes clusters connected to this Meshery Server, and none are connected",
         "short_description": "No Kubernetes cluster is connected, so there is nothing to act on",
         "probable_cause": "Meshery has no connected Kubernetes clusters",
         "suggested_remediation": "Connect a Kubernetes cluster using mesheryctl connection create --type <aks|eks|gke|minikube> or the Meshery UI and retry"
       },
-      "1305": {
+      "1306": {
         "name": "ErrClusterSelectionCode",
-        "code": "1305",
+        "code": "1306",
         "severity": "Alert",
         "long_description": "",
         "short_description": "No Kubernetes cluster was selected to act on",

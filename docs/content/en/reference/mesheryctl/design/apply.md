@@ -65,6 +65,7 @@ mesheryctl design apply -f [file | URL] --contexts all
   -f, --file string       Path to design file
   -h, --help              help for apply
       --skip-save         Skip saving a design
+      --skip-validation   Skip server-side validation of the design before deploying
 
 </div>
 </pre>

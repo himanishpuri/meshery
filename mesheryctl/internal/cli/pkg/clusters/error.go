@@ -22,9 +22,9 @@ import (
 )
 
 const (
-	ErrConfirmClusterRemovalCode = "mesheryctl-1303"
-	ErrNoConnectedClustersCode   = "mesheryctl-1304"
-	ErrClusterSelectionCode      = "mesheryctl-1305"
+	ErrConfirmClusterRemovalCode = "mesheryctl-1304"
+	ErrNoConnectedClustersCode   = "mesheryctl-1305"
+	ErrClusterSelectionCode      = "mesheryctl-1306"
 )
 
 func ErrConfirmClusterRemoval(err error) error {
